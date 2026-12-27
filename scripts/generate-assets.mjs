@@ -394,11 +394,11 @@ function buildPixelHero(theme) {
 
   <!-- CENTER IDENTITY CONTENT (Mirrors Reference Composition Exactly) -->
   <!-- 1. Prompt Line -->
-  <text x="196" y="54" class="cmd">&gt; hello_world();<tspan class="cur">_</tspan></text>
+  <text x="224" y="54" class="cmd">&gt; hello_world();<tspan class="cur">_</tspan></text>
 
   <!-- 2. Vertical Accent Bar + 2-Tone Bold Name -->
-  <rect x="184" y="64" width="3.5" height="32" rx="1.5" fill="#38BDF8" filter="url(#blueGlow-${theme})"/>
-  <text x="200" y="91" class="nameWhite">RAZIEF AFKAR <tspan class="nameBlue" filter="url(#blueGlow-${theme})">RUSLI</tspan></text>
+  <rect x="212" y="64" width="3.5" height="32" rx="1.5" fill="#38BDF8" filter="url(#blueGlow-${theme})"/>
+  <text x="228" y="91" class="nameWhite">RAZIEF AFKAR <tspan class="nameBlue" filter="url(#blueGlow-${theme})">RUSLI</tspan></text>
 
   <!-- 3. Flanking Lines + Discipline Subtitle -->
   <line x1="184" y1="112" x2="232" y2="112" stroke="url(#accentLine-${theme})" stroke-width="1.2"/>
