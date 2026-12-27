@@ -1,4 +1,4 @@
-name: Update Profile Snake & Live Telemetry
+name: Update Profile Snake & GitHub Statistics
 
 on:
   schedule:
@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  update-snake-and-telemetry:
+  update-profile-stats:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -26,19 +26,19 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Refresh live telemetry.svg from GitHub GraphQL
+      - name: Refresh dark & light streak and activity graph SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_LOGIN: Sh1noaa
         run: node scripts/update-telemetry.mjs
 
-      - name: Commit telemetry.svg if changed
+      - name: Commit updated stats SVGs if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet assets/telemetry.svg; then
-            git add assets/telemetry.svg
-            git commit -m "chore(telemetry): refresh live GitHub metrics"
+          if ! git diff --quiet assets/; then
+            git add assets/streak-dark.svg assets/streak-light.svg assets/activity-graph-dark.svg assets/activity-graph-light.svg
+            git commit -m "chore(stats): refresh live GitHub streak and activity graph"
             git push
           fi
 
@@ -47,8 +47,8 @@ jobs:
         with:
           github_user_name: Sh1noaa
           outputs: |
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#F59E0B&color_dots=#161B22,#1E3A5F,#0369A1,#0EA5E9,#38BDF8
-            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#D97706
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#38BDF8
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#0284C7
 
       - name: Push snake SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4

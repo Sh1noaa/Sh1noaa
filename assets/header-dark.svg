@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-label="Razief Afkar Rusli - Software Developer and IoT Enthusiast">
+  <defs>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="52%" stop-color="#16283B"/>
+      <stop offset="100%" stop-color="#113A4A"/>
+    </linearGradient>
+    <radialGradient id="orb-dark" cx="82%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-dark">
+      <rect x="1" y="1" width="838" height="194" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .name { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 36px; font-weight: 700; fill: #F8FAFC; letter-spacing: -0.4px; }
+    .role { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 15.5px; font-weight: 500; fill: #CBD5E1; letter-spacing: 0.2px; }
+    .tag { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 500; fill: #94A3B8; }
+  </style>
+
+  <g clip-path="url(#clip-dark)">
+    <rect x="0" y="0" width="840" height="196" fill="url(#bg-dark)"/>
+    <rect x="0" y="0" width="840" height="196" fill="url(#orb-dark)"/>
+
+    <!-- Subtle architectural translucent panels inspired by clean glass banner -->
+    <rect x="520" y="-20" width="180" height="240" rx="18" fill="#FFFFFF" opacity="0.045" transform="rotate(-12 610 100)"/>
+    <rect x="650" y="34" width="160" height="190" rx="16" fill="#FFFFFF" opacity="0.03" transform="rotate(-12 730 129)"/>
+    <circle cx="748" cy="54" r="56" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.2"/>
+    <circle cx="748" cy="54" r="28" fill="none" stroke="#38BDF8" stroke-opacity="0.12" stroke-width="1.2"/>
+  </g>
+
+  <rect x="1" y="1" width="838" height="194" rx="14" fill="none" stroke="#30363D" stroke-width="1.2"/>
+
+  <text x="44" y="84" class="name">Razief Afkar Rusli</text>
+  <rect x="44" y="102" width="56" height="3" rx="1.5" fill="#38BDF8"/>
+  <text x="44" y="132" class="role">Software Developer  ·  Web &amp; Mobile  ·  IoT Enthusiast (Raspberry Pi)</text>
+  <text x="44" y="158" class="tag">TypeScript · React · Flutter · Laravel · Python · Raspberry Pi</text>
+</svg>

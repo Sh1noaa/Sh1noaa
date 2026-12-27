@@ -10,7 +10,6 @@ const TOKEN = process.env.GITHUB_TOKEN
 const LOGIN = process.env.GITHUB_LOGIN || 'Sh1noaa'
 
 const FONT_SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-const FONT_MONO = "'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 function esc(str) {
   return String(str)
@@ -20,187 +19,312 @@ function esc(str) {
     .replace(/"/g, '&quot;')
 }
 
-async function fetchStats() {
-  if (!TOKEN) {
-    throw new Error('GITHUB_TOKEN is required to generate live telemetry.svg')
-  }
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-  const query = `
-    query($login: String!) {
-      user(login: $login) {
-        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-          totalCount
-          nodes {
-            name
-            languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
-              edges {
-                size
-                node {
-                  name
-                  color
-                }
-              }
-            }
-          }
-        }
-        contributionsCollection {
-          totalCommitContributions
-          contributionCalendar {
-            totalContributions
-          }
-        }
-      }
-    }
-  `
+function fmtDate(iso) {
+  if (!iso) return ''
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${MONTHS[m - 1]} ${d}, ${y}`
+}
 
+function fmtShort(iso) {
+  if (!iso) return ''
+  const [, m, d] = iso.split('-').map(Number)
+  return `${MONTHS[m - 1]} ${d}`
+}
+
+async function graphql(query, variables) {
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${TOKEN}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'Sh1noaa-Profile-Telemetry',
+      'User-Agent': 'Sh1noaa-Profile-Stats',
     },
-    body: JSON.stringify({ query, variables: { login: LOGIN } }),
+    body: JSON.stringify({ query, variables }),
   })
-
-  if (!res.ok) {
-    throw new Error(`GitHub GraphQL HTTP ${res.status}: ${await res.text()}`)
-  }
-
+  if (!res.ok) throw new Error(`GitHub GraphQL HTTP ${res.status}: ${await res.text()}`)
   const json = await res.json()
-  if (json.errors) {
-    throw new Error(`GitHub GraphQL error: ${JSON.stringify(json.errors)}`)
-  }
+  if (json.errors) throw new Error(`GitHub GraphQL error: ${JSON.stringify(json.errors)}`)
+  return json.data
+}
 
-  const user = json.data.user
-  const langMap = new Map()
-  for (const repo of user.repositories.nodes) {
-    for (const edge of repo.languages.edges) {
-      const name = edge.node.name
-      if (name === 'HTML' && edge.size > 4_000_000) continue
-      const prev = langMap.get(name) || { name, color: edge.node.color || '#94A3B8', size: 0 }
-      prev.size += edge.size
-      langMap.set(name, prev)
+async function fetchFullContributionHistory() {
+  if (!TOKEN) throw new Error('GITHUB_TOKEN is required')
+
+  const meta = await graphql(
+    `query($login: String!) {
+      user(login: $login) {
+        createdAt
+        contributionsCollection {
+          contributionYears
+        }
+      }
+    }`,
+    { login: LOGIN }
+  )
+
+  const years = [...meta.user.contributionsCollection.contributionYears].sort((a, b) => a - b)
+  const dayMap = new Map()
+
+  for (const year of years) {
+    const from = `${year}-01-01T00:00:00Z`
+    const to = `${year}-12-31T23:59:59Z`
+    const data = await graphql(
+      `query($login: String!, $from: DateTime!, $to: DateTime!) {
+        user(login: $login) {
+          contributionsCollection(from: $from, to: $to) {
+            contributionCalendar {
+              weeks {
+                contributionDays {
+                  date
+                  contributionCount
+                }
+              }
+            }
+          }
+        }
+      }`,
+      { login: LOGIN, from, to }
+    )
+
+    for (const week of data.user.contributionsCollection.contributionCalendar.weeks) {
+      for (const day of week.contributionDays) {
+        dayMap.set(day.date, day.contributionCount)
+      }
     }
   }
 
-  const sorted = [...langMap.values()].sort((a, b) => b.size - a.size).slice(0, 6)
-  const totalBytes = sorted.reduce((acc, item) => acc + item.size, 0) || 1
-  const languages = sorted.map((item) => ({
-    ...item,
-    pct: Number(((item.size / totalBytes) * 100).toFixed(1)),
-  }))
+  const todayIso = new Date().toISOString().slice(0, 10)
+  const allDays = [...dayMap.entries()]
+    .filter(([date]) => date <= todayIso)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, count]) => ({ date, count }))
+
+  const totalContributions = allDays.reduce((sum, d) => sum + d.count, 0)
+  const firstActive = allDays.find((d) => d.count > 0)?.date || allDays[0]?.date || todayIso
+
+  // Compute longest streak
+  let longest = 0
+  let longestStart = null
+  let longestEnd = null
+  let run = 0
+  let runStart = null
+
+  for (const d of allDays) {
+    if (d.count > 0) {
+      if (run === 0) runStart = d.date
+      run += 1
+      if (run > longest) {
+        longest = run
+        longestStart = runStart
+        longestEnd = d.date
+      }
+    } else {
+      run = 0
+      runStart = null
+    }
+  }
+
+  // Compute current streak (includes today, or ending yesterday if today has 0 so far)
+  let current = 0
+  let currentStart = null
+  let currentEnd = null
+  let idx = allDays.length - 1
+  if (idx >= 0 && allDays[idx].count === 0) idx -= 1
+  while (idx >= 0 && allDays[idx].count > 0) {
+    if (current === 0) currentEnd = allDays[idx].date
+    currentStart = allDays[idx].date
+    current += 1
+    idx -= 1
+  }
+
+  // Last 30 days for activity line graph
+  const last30 = allDays.slice(-30)
 
   return {
-    publicRepos: user.repositories.totalCount,
-    contributions1Y: user.contributionsCollection.contributionCalendar.totalContributions,
-    commits1Y: user.contributionsCollection.totalCommitContributions,
-    languages,
-    syncedDate: new Date().toISOString().slice(0, 10),
+    totalContributions,
+    firstActive,
+    currentStreak: current,
+    currentStart,
+    currentEnd,
+    longestStreak: longest,
+    longestStart,
+    longestEnd,
+    last30,
   }
 }
 
-function renderTelemetrySvg(stats) {
-  const w = 900
-  const h = 238
-  const kpis = [
-    { label: 'PUBLIC REPOS', value: String(stats.publicRepos), accent: '#FBBF24' },
-    { label: 'CONTRIBUTIONS (1Y)', value: String(stats.contributions1Y), accent: '#34D399' },
-    { label: 'COMMITS (1Y)', value: String(stats.commits1Y), accent: '#38BDF8' },
-    { label: 'TOEFL SCORE', value: '557', accent: '#A78BFA' },
-  ]
+function renderStreakSvg(stats, theme) {
+  const isDark = theme === 'dark'
+  const w = 780
+  const h = 190
+  const bg = isDark ? '#0D1117' : '#FFFFFF'
+  const border = isDark ? '#30363D' : '#D0D7DE'
+  const divider = isDark ? '#21262D' : '#E5E7EB'
+  const numColor = isDark ? '#F0F6FC' : '#1F2328'
+  const accent = isDark ? '#38BDF8' : '#0284C7'
+  const labelColor = isDark ? '#C9D1D9' : '#24292F'
+  const subColor = isDark ? '#8B949E' : '#57606A'
+  const ringBg = isDark ? '#21262D' : '#E5E7EB'
 
-  const boxW = 196
-  const boxGap = 14
-  const startX = (w - (boxW * 4 + boxGap * 3)) / 2
+  const currentRange =
+    stats.currentStreak > 0
+      ? stats.currentStart === stats.currentEnd
+        ? fmtShort(stats.currentEnd)
+        : `${fmtShort(stats.currentStart)} - ${fmtShort(stats.currentEnd)}`
+      : 'No active streak'
 
-  const kpiMarkup = kpis
-    .map((k, i) => {
-      const bx = startX + i * (boxW + boxGap)
-      return `
-  <g transform="translate(${bx}, 68)">
-    <rect x="0" y="0" width="${boxW}" height="74" rx="10" fill="#0D131F" stroke="#1E293B" stroke-width="1.2"/>
-    <rect x="0" y="0" width="${boxW}" height="2.5" rx="1.2" fill="${k.accent}" opacity="0.85"/>
-    <text x="${boxW / 2}" y="28" text-anchor="middle" class="klabel">${esc(k.label)}</text>
-    <text x="${boxW / 2}" y="58" text-anchor="middle" class="kval" fill="${k.accent}">${esc(k.value)}</text>
-  </g>`
-    })
-    .join('')
+  const longestRange =
+    stats.longestStreak > 0
+      ? stats.longestStart === stats.longestEnd
+        ? fmtShort(stats.longestEnd)
+        : `${fmtShort(stats.longestStart)} - ${fmtShort(stats.longestEnd)}`
+      : '-'
 
-  const barX = startX
-  const barW = boxW * 4 + boxGap * 3
-  const barY = 172
-  let curX = barX
-
-  const segments = stats.languages
-    .map((lang, idx) => {
-      const isLast = idx === stats.languages.length - 1
-      const segW = isLast ? Math.max(4, barX + barW - curX) : Math.max(6, (lang.pct / 100) * barW)
-      const sx = curX
-      curX += segW
-      return `<rect x="${sx.toFixed(1)}" y="${barY}" width="${segW.toFixed(1)}" height="9" fill="${esc(lang.color)}"/>`
-    })
-    .join('\n    ')
-
-  const legendStep = barW / Math.max(1, stats.languages.length)
-  const legend = stats.languages
-    .map((lang, idx) => {
-      const lx = barX + idx * legendStep
-      return `
-    <g transform="translate(${lx.toFixed(1)}, 206)">
-      <circle cx="5" cy="-3.5" r="3.5" fill="${esc(lang.color)}"/>
-      <text x="14" y="0" class="leg">${esc(lang.name)} ${lang.pct}%</text>
-    </g>`
-    })
-    .join('')
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Live GitHub Telemetry for ${esc(LOGIN)}">
-  <defs>
-    <pattern id="dotGridT" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.9" fill="#334155" opacity="0.45"/>
-    </pattern>
-    <linearGradient id="topBeamT" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="barClip">
-      <rect x="${barX}" y="${barY}" width="${barW}" height="9" rx="4.5"/>
-    </clipPath>
-  </defs>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="GitHub Contribution Streak for ${esc(LOGIN)}">
   <style>
-    .hdr { font-family: ${FONT_MONO}; font-size: 11px; font-weight: 700; letter-spacing: 2.4px; fill: #FBBF24; }
-    .sync { font-family: ${FONT_MONO}; font-size: 10px; font-weight: 500; letter-spacing: 1.5px; fill: #64748B; }
-    .klabel { font-family: ${FONT_MONO}; font-size: 9.5px; font-weight: 600; letter-spacing: 1.5px; fill: #94A3B8; }
-    .kval { font-family: ${FONT_SANS}; font-size: 28px; font-weight: 800; }
-    .leg { font-family: ${FONT_MONO}; font-size: 10px; font-weight: 600; fill: #CBD5E1; }
+    .big { font-family: ${FONT_SANS}; font-size: 34px; font-weight: 700; fill: ${numColor}; }
+    .ringNum { font-family: ${FONT_SANS}; font-size: 32px; font-weight: 700; fill: ${numColor}; }
+    .lbl { font-family: ${FONT_SANS}; font-size: 14px; font-weight: 600; fill: ${labelColor}; }
+    .lblAccent { font-family: ${FONT_SANS}; font-size: 14px; font-weight: 700; fill: ${accent}; }
+    .sub { font-family: ${FONT_SANS}; font-size: 12px; font-weight: 400; fill: ${subColor}; }
   </style>
 
-  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="16" fill="#090C12" stroke="#1E293B" stroke-width="1.2"/>
-  <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="15" fill="url(#dotGridT)" opacity="0.5"/>
-  <line x1="200" y1="1.5" x2="700" y2="1.5" stroke="url(#topBeamT)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="${bg}" stroke="${border}" stroke-width="1.2"/>
 
-  <g stroke="#F59E0B" stroke-width="2" stroke-linecap="square" fill="none" opacity="0.9">
-    <path d="M 14 32 L 14 14 L 32 14"/>
-    <path d="M ${w - 32} 14 L ${w - 14} 14 L ${w - 14} 32"/>
-    <path d="M 14 ${h - 32} L 14 ${h - 14} L 32 ${h - 14}"/>
-    <path d="M ${w - 32} ${h - 14} L ${w - 14} ${h - 14} L ${w - 14} ${h - 32}"/>
-  </g>
+  <!-- Column Dividers -->
+  <line x1="260" y1="30" x2="260" y2="${h - 30}" stroke="${divider}" stroke-width="1.2"/>
+  <line x1="520" y1="30" x2="520" y2="${h - 30}" stroke="${divider}" stroke-width="1.2"/>
 
-  <text x="${startX}" y="44" class="hdr">TELEMETRY // LIVE GITHUB METRICS</text>
-  <text x="${w - startX}" y="44" text-anchor="end" class="sync">AUTO-SYNCED · ${esc(stats.syncedDate)} UTC</text>
+  <!-- Col 1: Total Contributions -->
+  <text x="130" y="84" text-anchor="middle" class="big">${stats.totalContributions.toLocaleString('en-US')}</text>
+  <text x="130" y="118" text-anchor="middle" class="lbl">Total Contributions</text>
+  <text x="130" y="144" text-anchor="middle" class="sub">${esc(fmtDate(stats.firstActive))} - Present</text>
 
-  ${kpiMarkup}
+  <!-- Col 2: Current Streak Ring -->
+  <circle cx="390" cy="70" r="38" fill="none" stroke="${ringBg}" stroke-width="4.5"/>
+  <circle cx="390" cy="70" r="38" fill="none" stroke="${accent}" stroke-width="4.5" stroke-dasharray="198 42" stroke-linecap="round" transform="rotate(-70 390 70)"/>
+  <text x="390" y="81" text-anchor="middle" class="ringNum">${stats.currentStreak}</text>
+  <text x="390" y="132" text-anchor="middle" class="lblAccent">Current Streak</text>
+  <text x="390" y="155" text-anchor="middle" class="sub">${esc(currentRange)}</text>
 
-  <text x="${barX}" y="162" class="klabel">PRIMARY CODEBASE DISTRIBUTION (PUBLIC REPOS)</text>
-  <g clip-path="url(#barClip)">
-    <rect x="${barX}" y="${barY}" width="${barW}" height="9" fill="#1E293B"/>
-    ${segments}
-  </g>
-  ${legend}
+  <!-- Col 3: Longest Streak -->
+  <text x="650" y="84" text-anchor="middle" class="big">${stats.longestStreak}</text>
+  <text x="650" y="118" text-anchor="middle" class="lbl">Longest Streak</text>
+  <text x="650" y="144" text-anchor="middle" class="sub">${esc(longestRange)}</text>
 </svg>`
 }
 
-const stats = await fetchStats()
-writeFileSync(resolve(OUT, 'telemetry.svg'), renderTelemetrySvg(stats), 'utf8')
-console.log('Updated assets/telemetry.svg:', JSON.stringify(stats))
+function buildSmoothPath(points) {
+  if (points.length === 0) return ''
+  if (points.length === 1) return `M ${points[0].x} ${points[0].y}`
+  let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)]
+    const p1 = points[i]
+    const p2 = points[i + 1]
+    const p3 = points[Math.min(points.length - 1, i + 2)]
+    const cp1x = p1.x + (p2.x - p0.x) / 6
+    const cp1y = Math.min(226, Math.max(54, p1.y + (p2.y - p0.y) / 6))
+    const cp2x = p2.x - (p3.x - p1.x) / 6
+    const cp2y = Math.min(226, Math.max(54, p2.y - (p3.y - p1.y) / 6))
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`
+  }
+  return d
+}
+
+function renderActivityGraphSvg(stats, theme) {
+  const isDark = theme === 'dark'
+  const w = 780
+  const h = 278
+  const bg = isDark ? '#0D1117' : '#FFFFFF'
+  const border = isDark ? '#30363D' : '#D0D7DE'
+  const grid = isDark ? '#21262D' : '#EAEEF2'
+  const titleColor = isDark ? '#C9D1D9' : '#24292F'
+  const axisColor = isDark ? '#8B949E' : '#57606A'
+  const lineColor = isDark ? '#38BDF8' : '#0284C7'
+  const dotFill = isDark ? '#F0F6FC' : '#FFFFFF'
+
+  const days = stats.last30
+  const maxVal = Math.max(5, ...days.map((d) => d.count))
+  const yCeiling = Math.ceil(maxVal / 5) * 5
+
+  const padL = 54
+  const padR = 26
+  const padT = 56
+  const padB = 52
+  const chartW = w - padL - padR
+  const chartH = h - padT - padB
+
+  const points = days.map((d, i) => {
+    const x = padL + (i / Math.max(1, days.length - 1)) * chartW
+    const y = padT + chartH - (d.count / yCeiling) * chartH
+    return { x, y, date: d.date, count: d.count }
+  })
+
+  const pathD = buildSmoothPath(points)
+  const areaD = `${pathD} L ${points[points.length - 1].x.toFixed(1)} ${padT + chartH} L ${points[0].x.toFixed(1)} ${padT + chartH} Z`
+
+  const yTicks = 4
+  const yLines = Array.from({ length: yTicks + 1 }, (_, i) => {
+    const val = Math.round((yCeiling / yTicks) * (yTicks - i))
+    const y = padT + (chartH / yTicks) * i
+    return `
+    <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="${grid}" stroke-width="1"/>
+    <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="ax">${val}</text>`
+  }).join('')
+
+  const xLabels = points
+    .filter((_, i) => i === 0 || i === days.length - 1 || i % 5 === 0)
+    .map(
+      (p) =>
+        `<text x="${p.x.toFixed(1)}" y="${h - 24}" text-anchor="middle" class="ax">${esc(p.date.slice(8))}</text>`
+    )
+    .join('\n  ')
+
+  const dots = points
+    .map(
+      (p) =>
+        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.count > 0 ? 3.8 : 2.3}" fill="${p.count > 0 ? dotFill : lineColor}" stroke="${lineColor}" stroke-width="${p.count > 0 ? 2.2 : 0}" opacity="${p.count > 0 ? 1 : 0.45}"/>`
+    )
+    .join('\n  ')
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Razief Afkar Rusli Contribution Graph (Last 30 Days)">
+  <defs>
+    <linearGradient id="area-${theme}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${lineColor}" stop-opacity="${isDark ? '0.28' : '0.2'}"/>
+      <stop offset="100%" stop-color="${lineColor}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .ttl { font-family: ${FONT_SANS}; font-size: 15px; font-weight: 600; fill: ${titleColor}; }
+    .ax { font-family: ${FONT_SANS}; font-size: 11px; fill: ${axisColor}; }
+    .lbl { font-family: ${FONT_SANS}; font-size: 11.5px; font-weight: 500; fill: ${axisColor}; }
+  </style>
+
+  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="${bg}" stroke="${border}" stroke-width="1.2"/>
+  <text x="${w / 2}" y="32" text-anchor="middle" class="ttl">Razief Afkar Rusli's Contribution Graph (Last 30 Days)</text>
+
+  ${yLines}
+
+  <path d="${areaD}" fill="url(#area-${theme})"/>
+  <path d="${pathD}" fill="none" stroke="${lineColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  ${dots}
+
+  ${xLabels}
+  <text x="${w / 2}" y="${h - 7}" text-anchor="middle" class="lbl">Days</text>
+</svg>`
+}
+
+const stats = await fetchFullContributionHistory()
+writeFileSync(resolve(OUT, 'streak-dark.svg'), renderStreakSvg(stats, 'dark'), 'utf8')
+writeFileSync(resolve(OUT, 'streak-light.svg'), renderStreakSvg(stats, 'light'), 'utf8')
+writeFileSync(resolve(OUT, 'activity-graph-dark.svg'), renderActivityGraphSvg(stats, 'dark'), 'utf8')
+writeFileSync(resolve(OUT, 'activity-graph-light.svg'), renderActivityGraphSvg(stats, 'light'), 'utf8')
+console.log('Updated streak & activity-graph SVGs:', {
+  totalContributions: stats.totalContributions,
+  currentStreak: stats.currentStreak,
+  longestStreak: stats.longestStreak,
+  firstActive: stats.firstActive,
+})
