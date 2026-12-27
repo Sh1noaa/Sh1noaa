@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="30" viewBox="0 0 141 30" role="img" aria-label="OWASP TOP 10">
+  <rect width="141" height="30" rx="4" fill="#1E293B"/>
+  <g transform="translate(11, 7.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g>
+  <text x="84.5" y="19" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#FFFFFF">OWASP TOP 10</text>
+</svg>

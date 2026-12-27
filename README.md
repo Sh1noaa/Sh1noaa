@@ -6,79 +6,62 @@
   </picture>
 </p>
 
-<p align="center">
-  <img src="./assets/badges/info-focus.svg" alt="Focus: Full-Stack & Mobile" />
-  <img src="./assets/badges/info-iot.svg" alt="IoT: Raspberry Pi Enthusiast" />
-  <img src="./assets/badges/info-mindset.svg" alt="Mindset: Code, Build, Secure" />
-</p>
+### Connect with Me
 
 <p align="center">
-  <a href="https://www.raziefafkar.my.id"><img src="./assets/badges/link-portfolio.svg" alt="Portfolio Website" /></a>
-  <a href="https://id.jobstreet.com/id/profiles/m00h9ppnlf"><img src="./assets/badges/link-jobstreet.svg" alt="JobStreet Profile" /></a>
-  <a href="https://instagram.com/rzifafkarr"><img src="./assets/badges/link-instagram.svg" alt="Instagram" /></a>
-  <a href="https://wa.me/62895392821553"><img src="./assets/badges/link-whatsapp.svg" alt="WhatsApp" /></a>
-  <a href="mailto:raziefafkarruslii@gmail.com"><img src="./assets/badges/link-email.svg" alt="Email" /></a>
+  <a href="https://www.raziefafkar.my.id"><img src="./assets/badges/connect-portfolio.svg" alt="Portfolio" /></a>
+  <a href="https://id.jobstreet.com/id/profiles/m00h9ppnlf"><img src="./assets/badges/connect-jobstreet.svg" alt="JobStreet" /></a>
+  <a href="https://instagram.com/rzifafkarr"><img src="./assets/badges/connect-instagram.svg" alt="Instagram" /></a>
+  <a href="https://wa.me/62895392821553"><img src="./assets/badges/connect-whatsapp.svg" alt="WhatsApp" /></a>
+  <a href="mailto:raziefafkarruslii@gmail.com"><img src="./assets/badges/connect-gmail.svg" alt="Gmail" /></a>
 </p>
-
----
 
 ### Tech Stack
 
 <p align="center">
-  <img src="./assets/badges/html5.svg" alt="HTML5" />
-  <img src="./assets/badges/css3.svg" alt="CSS3" />
-  <img src="./assets/badges/javascript.svg" alt="JavaScript" />
-  <img src="./assets/badges/typescript.svg" alt="TypeScript" />
-  <img src="./assets/badges/php.svg" alt="PHP" />
-  <img src="./assets/badges/dart.svg" alt="Dart" />
-  <img src="./assets/badges/python.svg" alt="Python" />
-  <img src="./assets/badges/rust.svg" alt="Rust" />
+  <img src="./assets/icons/HTML.svg" width="46" height="46" alt="HTML5" />
+  <img src="./assets/icons/CSS.svg" width="46" height="46" alt="CSS3" />
+  <img src="./assets/icons/JavaScript.svg" width="46" height="46" alt="JavaScript" />
+  <img src="./assets/icons/TypeScript.svg" width="46" height="46" alt="TypeScript" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/PHP-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/PHP-Light.svg" /><img src="./assets/icons/PHP-Dark.svg" width="46" height="46" alt="PHP" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Dart-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Dart-Light.svg" /><img src="./assets/icons/Dart-Dark.svg" width="46" height="46" alt="Dart" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Python-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Python-Light.svg" /><img src="./assets/icons/Python-Dark.svg" width="46" height="46" alt="Python" /></picture>
+  <img src="./assets/icons/Rust.svg" width="46" height="46" alt="Rust" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/React-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/React-Light.svg" /><img src="./assets/icons/React-Dark.svg" width="46" height="46" alt="React" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/TailwindCSS-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/TailwindCSS-Light.svg" /><img src="./assets/icons/TailwindCSS-Dark.svg" width="46" height="46" alt="Tailwind CSS" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Flutter-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Flutter-Light.svg" /><img src="./assets/icons/Flutter-Dark.svg" width="46" height="46" alt="Flutter" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Laravel-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Laravel-Light.svg" /><img src="./assets/icons/Laravel-Dark.svg" width="46" height="46" alt="Laravel" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/NodeJS-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/NodeJS-Light.svg" /><img src="./assets/icons/NodeJS-Dark.svg" width="46" height="46" alt="Node.js" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/ExpressJS-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/ExpressJS-Light.svg" /><img src="./assets/icons/ExpressJS-Dark.svg" width="46" height="46" alt="Express" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Vite-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Vite-Light.svg" /><img src="./assets/icons/Vite-Dark.svg" width="46" height="46" alt="Vite" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/MySQL-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/MySQL-Light.svg" /><img src="./assets/icons/MySQL-Dark.svg" width="46" height="46" alt="MySQL" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Supabase-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Supabase-Light.svg" /><img src="./assets/icons/Supabase-Dark.svg" width="46" height="46" alt="Supabase" /></picture>
+  <img src="./assets/icons/SQLite.svg" width="46" height="46" alt="SQLite" />
+  <img src="./assets/icons/Git.svg" width="46" height="46" alt="Git" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Github-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Github-Light.svg" /><img src="./assets/icons/Github-Dark.svg" width="46" height="46" alt="GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/VSCode-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/VSCode-Light.svg" /><img src="./assets/icons/VSCode-Dark.svg" width="46" height="46" alt="VS Code" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Figma-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Figma-Light.svg" /><img src="./assets/icons/Figma-Dark.svg" width="46" height="46" alt="Figma" /></picture>
+  <img src="./assets/icons/Postman.svg" width="46" height="46" alt="Postman" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Cloudflare-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Cloudflare-Light.svg" /><img src="./assets/icons/Cloudflare-Dark.svg" width="46" height="46" alt="Cloudflare" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Vercel-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Vercel-Light.svg" /><img src="./assets/icons/Vercel-Dark.svg" width="46" height="46" alt="Vercel" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Linux-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Linux-Light.svg" /><img src="./assets/icons/Linux-Dark.svg" width="46" height="46" alt="Linux" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/Bash-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/Bash-Light.svg" /><img src="./assets/icons/Bash-Dark.svg" width="46" height="46" alt="Bash" /></picture>
+  <img src="./assets/icons/Nginx.svg" width="46" height="46" alt="Nginx" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/RaspberryPi-Dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/icons/RaspberryPi-Light.svg" /><img src="./assets/icons/RaspberryPi-Dark.svg" width="46" height="46" alt="Raspberry Pi" /></picture>
 </p>
 
 <p align="center">
-  <img src="./assets/badges/react.svg" alt="React" />
-  <img src="./assets/badges/tailwindcss.svg" alt="Tailwind CSS" />
-  <img src="./assets/badges/flutter.svg" alt="Flutter" />
-  <img src="./assets/badges/laravel.svg" alt="Laravel" />
-  <img src="./assets/badges/nodejs.svg" alt="Node.js" />
-  <img src="./assets/badges/express.svg" alt="Express" />
-  <img src="./assets/badges/vite.svg" alt="Vite" />
-</p>
-
-<p align="center">
-  <img src="./assets/badges/mysql.svg" alt="MySQL" />
-  <img src="./assets/badges/supabase.svg" alt="Supabase" />
-  <img src="./assets/badges/sqlite.svg" alt="SQLite" />
-  <img src="./assets/badges/git.svg" alt="Git" />
-  <img src="./assets/badges/linux.svg" alt="Linux" />
-  <img src="./assets/badges/cloudflare.svg" alt="Cloudflare" />
-  <img src="./assets/badges/vercel.svg" alt="Vercel" />
-  <img src="./assets/badges/figma.svg" alt="Figma" />
-  <img src="./assets/badges/postman.svg" alt="Postman" />
-</p>
-
-### IoT &amp; Hardware Tinkering
-
-<p align="center">
-  <img src="./assets/badges/raspberry-pi.svg" alt="Raspberry Pi" />
-  <img src="./assets/badges/raspberry-pi-os.svg" alt="Raspberry Pi OS" />
-  <img src="./assets/badges/python-iot.svg" alt="Python IoT" />
-  <img src="./assets/badges/bash-ssh.svg" alt="Bash and SSH" />
-  <img src="./assets/badges/self-hosted.svg" alt="Self-Hosted Services" />
+  <img src="./assets/badges/cap-rpi-iot.svg" alt="Raspberry Pi IoT" />
+  <img src="./assets/badges/cap-rpi-os.svg" alt="Raspberry Pi OS" />
+  <img src="./assets/badges/cap-csp.svg" alt="Strict CSP and SRI" />
+  <img src="./assets/badges/cap-waf.svg" alt="Cloudflare WAF" />
+  <img src="./assets/badges/cap-owasp.svg" alt="OWASP Top 10" />
+  <img src="./assets/badges/cap-selfhost.svg" alt="Self-Hosted Linux" />
 </p>
 
 ### Currently Building
 
 Full-stack web applications, cross-platform Flutter apps, and Raspberry Pi IoT experiments focused on clean architecture, reliability, and practical security.
-
-### Cybersecurity &amp; Web Hardening
-
-<p align="center">
-  <img src="./assets/badges/csp-sri.svg" alt="Strict CSP and SRI" />
-  <img src="./assets/badges/cloudflare-waf.svg" alt="Cloudflare WAF" />
-  <img src="./assets/badges/owasp.svg" alt="OWASP Top 10" />
-  <img src="./assets/badges/linux-security.svg" alt="Linux Security" />
-</p>
 
 ---
 
