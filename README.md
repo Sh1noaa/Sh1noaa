@@ -2,19 +2,22 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-    <img alt="Razief Afkar Rusli | Software Developer & IoT Enthusiast" src="./assets/header-dark.svg" width="100%" />
+    <img alt="Razief Afkar Rusli | Full-Stack Developer & IoT Enthusiast" src="./assets/header-dark.svg" width="100%" />
   </picture>
 </p>
 
 <p align="center">
-  <strong>Full-Stack Web &amp; Mobile Developer</strong> · <strong>IoT Enthusiast (Raspberry Pi)</strong> · <strong>Web Security</strong>
+  <img src="./assets/badges/info-focus.svg" alt="Focus: Full-Stack & Mobile" />
+  <img src="./assets/badges/info-iot.svg" alt="IoT: Raspberry Pi Enthusiast" />
+  <img src="./assets/badges/info-mindset.svg" alt="Mindset: Code, Build, Secure" />
 </p>
 
 <p align="center">
-  <a href="https://www.raziefafkar.my.id">Portfolio</a> ·
-  <a href="https://instagram.com/rzifafkarr">Instagram</a> ·
-  <a href="https://wa.me/62895392821553">WhatsApp</a> ·
-  <a href="mailto:raziefafkarruslii@gmail.com">Email</a>
+  <a href="https://www.raziefafkar.my.id"><img src="./assets/badges/link-portfolio.svg" alt="Portfolio Website" /></a>
+  <a href="https://id.jobstreet.com/id/profiles/m00h9ppnlf"><img src="./assets/badges/link-jobstreet.svg" alt="JobStreet Profile" /></a>
+  <a href="https://instagram.com/rzifafkarr"><img src="./assets/badges/link-instagram.svg" alt="Instagram" /></a>
+  <a href="https://wa.me/62895392821553"><img src="./assets/badges/link-whatsapp.svg" alt="WhatsApp" /></a>
+  <a href="mailto:raziefafkarruslii@gmail.com"><img src="./assets/badges/link-email.svg" alt="Email" /></a>
 </p>
 
 ---

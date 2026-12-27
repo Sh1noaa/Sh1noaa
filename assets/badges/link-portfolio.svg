@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="26" viewBox="0 0 151 26" role="img" aria-label="Portfolio: Visit">
+  <defs>
+    <clipPath id="r-linkportfoliosvg">
+      <rect width="151" height="26" rx="4"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#r-linkportfoliosvg)">
+    <rect x="0" y="0" width="98" height="26" fill="#161B22"/>
+    <rect x="98" y="0" width="53" height="26" fill="#0284C7"/>
+  </g>
+  <rect x="0.5" y="0.5" width="150" height="25" rx="4" fill="none" stroke="#30363D" stroke-width="1"/>
+  <g transform="translate(8, 6.5) scale(0.54)" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></g>
+  <text x="58.0" y="16.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">Portfolio</text>
+  <text x="124.5" y="16.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Visit</text>
+</svg>
