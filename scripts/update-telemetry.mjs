@@ -189,30 +189,36 @@ function renderStreakSvg(stats, theme) {
     .lbl { font-family: ${FONT_SANS}; font-size: 14px; font-weight: 600; fill: ${labelColor}; }
     .lblAccent { font-family: ${FONT_SANS}; font-size: 14px; font-weight: 700; fill: ${accent}; }
     .sub { font-family: ${FONT_SANS}; font-size: 12px; font-weight: 400; fill: ${subColor}; }
+    @media (max-width: 520px) {
+      .big { font-size: 46px; }
+      .ringNum { font-size: 40px; }
+      .lbl, .lblAccent { font-size: 19px; }
+      .sub { font-size: 16px; }
+    }
   </style>
 
-  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="${bg}" stroke="${border}" stroke-width="1.2"/>
+  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="${bg}" stroke="${border}" stroke-width="1.4"/>
 
   <!-- Column Dividers -->
-  <line x1="260" y1="30" x2="260" y2="${h - 30}" stroke="${divider}" stroke-width="1.2"/>
-  <line x1="520" y1="30" x2="520" y2="${h - 30}" stroke="${divider}" stroke-width="1.2"/>
+  <line x1="260" y1="24" x2="260" y2="${h - 24}" stroke="${divider}" stroke-width="1.4"/>
+  <line x1="520" y1="24" x2="520" y2="${h - 24}" stroke="${divider}" stroke-width="1.4"/>
 
   <!-- Col 1: Total Contributions -->
   <text x="130" y="84" text-anchor="middle" class="big">${stats.totalContributions.toLocaleString('en-US')}</text>
-  <text x="130" y="118" text-anchor="middle" class="lbl">Total Contributions</text>
-  <text x="130" y="144" text-anchor="middle" class="sub">${esc(fmtDate(stats.firstActive))} - Present</text>
+  <text x="130" y="122" text-anchor="middle" class="lbl">Total Contributions</text>
+  <text x="130" y="150" text-anchor="middle" class="sub">${esc(fmtDate(stats.firstActive))} - Present</text>
 
   <!-- Col 2: Current Streak Ring -->
-  <circle cx="390" cy="70" r="38" fill="none" stroke="${ringBg}" stroke-width="4.5"/>
-  <circle cx="390" cy="70" r="38" fill="none" stroke="${accent}" stroke-width="4.5" stroke-dasharray="198 42" stroke-linecap="round" transform="rotate(-70 390 70)"/>
+  <circle cx="390" cy="68" r="40" fill="none" stroke="${ringBg}" stroke-width="5"/>
+  <circle cx="390" cy="68" r="40" fill="none" stroke="${accent}" stroke-width="5" stroke-dasharray="208 44" stroke-linecap="round" transform="rotate(-70 390 68)"/>
   <text x="390" y="81" text-anchor="middle" class="ringNum">${stats.currentStreak}</text>
-  <text x="390" y="132" text-anchor="middle" class="lblAccent">Current Streak</text>
-  <text x="390" y="155" text-anchor="middle" class="sub">${esc(currentRange)}</text>
+  <text x="390" y="134" text-anchor="middle" class="lblAccent">Current Streak</text>
+  <text x="390" y="160" text-anchor="middle" class="sub">${esc(currentRange)}</text>
 
   <!-- Col 3: Longest Streak -->
   <text x="650" y="84" text-anchor="middle" class="big">${stats.longestStreak}</text>
-  <text x="650" y="118" text-anchor="middle" class="lbl">Longest Streak</text>
-  <text x="650" y="144" text-anchor="middle" class="sub">${esc(longestRange)}</text>
+  <text x="650" y="122" text-anchor="middle" class="lbl">Longest Streak</text>
+  <text x="650" y="150" text-anchor="middle" class="sub">${esc(longestRange)}</text>
 </svg>`
 }
 
@@ -301,19 +307,26 @@ function renderActivityGraphSvg(stats, theme) {
     .ttl { font-family: ${FONT_SANS}; font-size: 15px; font-weight: 600; fill: ${titleColor}; }
     .ax { font-family: ${FONT_SANS}; font-size: 11px; fill: ${axisColor}; }
     .lbl { font-family: ${FONT_SANS}; font-size: 11.5px; font-weight: 500; fill: ${axisColor}; }
+    .curve { fill: none; stroke: ${lineColor}; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 520px) {
+      .ttl { font-size: 21px; }
+      .ax { font-size: 16px; font-weight: 600; }
+      .lbl { font-size: 16px; font-weight: 600; }
+      .curve { stroke-width: 4.2; }
+    }
   </style>
 
-  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="${bg}" stroke="${border}" stroke-width="1.2"/>
-  <text x="${w / 2}" y="32" text-anchor="middle" class="ttl">Razief Afkar Rusli's Contribution Graph (Last 30 Days)</text>
+  <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="${bg}" stroke="${border}" stroke-width="1.4"/>
+  <text x="${w / 2}" y="34" text-anchor="middle" class="ttl">Razief Afkar Rusli's Contribution Graph (Last 30 Days)</text>
 
   ${yLines}
 
   <path d="${areaD}" fill="url(#area-${theme})"/>
-  <path d="${pathD}" fill="none" stroke="${lineColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${pathD}" class="curve"/>
   ${dots}
 
   ${xLabels}
-  <text x="${w / 2}" y="${h - 7}" text-anchor="middle" class="lbl">Days</text>
+  <text x="${w / 2}" y="${h - 6}" text-anchor="middle" class="lbl">Days</text>
 </svg>`
 }
 

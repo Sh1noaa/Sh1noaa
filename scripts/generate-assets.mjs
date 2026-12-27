@@ -335,6 +335,17 @@ function buildPixelHero(theme) {
     .sub { font-family: ${FONT_MONO}; font-size: 10.5px; font-weight: 600; fill: #BAE6FD; letter-spacing: 3px; }
     .barTxt { font-family: ${FONT_SANS}; font-size: 11px; font-weight: 600; fill: #E2E8F0; }
     .chipTxt { font-family: ${FONT_MONO}; font-size: 10.5px; font-weight: 600; fill: #E0F2FE; }
+    .mCmd { font-family: ${FONT_MONO}; font-size: 18px; font-weight: 700; fill: #7DD3FC; letter-spacing: 0.8px; }
+    .mNameW { font-family: ${FONT_SANS}; font-size: 46px; font-weight: 800; fill: #F8FAFC; letter-spacing: 2px; }
+    .mNameB { font-family: ${FONT_SANS}; font-size: 46px; font-weight: 800; fill: #38BDF8; letter-spacing: 2px; }
+    .mSub { font-family: ${FONT_MONO}; font-size: 18px; font-weight: 700; fill: #BAE6FD; letter-spacing: 2.2px; }
+    .mChip { font-family: ${FONT_MONO}; font-size: 16.5px; font-weight: 700; fill: #E0F2FE; }
+
+    .mobile-ui { display: none; }
+    @media (max-width: 520px) {
+      .desktop-ui { display: none; }
+      .mobile-ui { display: inline; }
+    }
 
     @keyframes twinkle { 0%, 100% { opacity: 0.96; } 50% { opacity: 0.14; } }
     @keyframes sparklePop { 0%, 100% { opacity: 0.95; transform: scale(1); } 50% { opacity: 0.25; transform: scale(0.75); } }
@@ -565,66 +576,87 @@ function buildPixelHero(theme) {
     <rect x="${w - 17}" y="${h - 13}" width="6" height="2"/><rect x="${w - 13}" y="${h - 17}" width="2" height="6"/>
   </g>
 
-  <!-- CENTER IDENTITY CONTENT (Optically Centered) -->
-  <text x="224" y="54" class="cmd">&gt; hello_world();<tspan class="cur">_</tspan></text>
+  <!-- CENTER IDENTITY CONTENT: DESKTOP (> 520px, unchanged) -->
+  <g class="desktop-ui">
+    <text x="224" y="54" class="cmd">&gt; hello_world();<tspan class="cur">_</tspan></text>
 
-  <rect x="212" y="64" width="3.5" height="32" rx="1.5" fill="#38BDF8" class="nglow" filter="url(#blueGlow-${theme})"/>
-  <text x="228" y="91" class="nameWhite">RAZIEF AFKAR <tspan class="nameBlue nglow" filter="url(#blueGlow-${theme})">RUSLI</tspan></text>
+    <rect x="212" y="64" width="3.5" height="32" rx="1.5" fill="#38BDF8" class="nglow" filter="url(#blueGlow-${theme})"/>
+    <text x="228" y="91" class="nameWhite">RAZIEF AFKAR <tspan class="nameBlue nglow" filter="url(#blueGlow-${theme})">RUSLI</tspan></text>
 
-  <line x1="184" y1="112" x2="232" y2="112" stroke="url(#accentLine-${theme})" stroke-width="1.2"/>
-  <text x="${w / 2}" y="116" text-anchor="middle" class="sub">FULL-STACK DEVELOPER · IOT ENTHUSIAST</text>
-  <line x1="608" y1="112" x2="656" y2="112" stroke="url(#accentLine-${theme})" stroke-width="1.2"/>
+    <line x1="184" y1="112" x2="232" y2="112" stroke="url(#accentLine-${theme})" stroke-width="1.2"/>
+    <text x="${w / 2}" y="116" text-anchor="middle" class="sub">FULL-STACK DEVELOPER · IOT ENTHUSIAST</text>
+    <line x1="608" y1="112" x2="656" y2="112" stroke="url(#accentLine-${theme})" stroke-width="1.2"/>
 
-  <!-- Focus Pill Bar (4 Crisp Pixel Icons + Blinking Raspberry Pi Activity LED!) -->
-  <g transform="translate(124, 134)">
-    <rect x="0" y="0" width="592" height="34" rx="10" fill="${pillBg}" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.54" stroke-width="1.2"/>
+    <!-- Focus Pill Bar (4 Crisp Pixel Icons + Blinking Raspberry Pi Activity LED!) -->
+    <g transform="translate(124, 134)">
+      <rect x="0" y="0" width="592" height="34" rx="10" fill="${pillBg}" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.54" stroke-width="1.2"/>
 
-    <!-- Web & Backend -->
-    <g transform="translate(16, 10)" shape-rendering="crispEdges" fill="#38BDF8">
-      <rect x="0" y="5" width="2" height="4"/><rect x="2" y="3" width="2" height="2"/><rect x="2" y="9" width="2" height="2"/>
-      <rect x="10" y="5" width="2" height="4"/><rect x="8" y="3" width="2" height="2"/><rect x="8" y="9" width="2" height="2"/>
-      <rect x="5" y="2" width="2" height="10"/>
+      <!-- Web & Backend -->
+      <g transform="translate(16, 10)" shape-rendering="crispEdges" fill="#38BDF8">
+        <rect x="0" y="5" width="2" height="4"/><rect x="2" y="3" width="2" height="2"/><rect x="2" y="9" width="2" height="2"/>
+        <rect x="10" y="5" width="2" height="4"/><rect x="8" y="3" width="2" height="2"/><rect x="8" y="9" width="2" height="2"/>
+        <rect x="5" y="2" width="2" height="10"/>
+      </g>
+      <text x="36" y="21" class="barTxt">Web &amp; Backend</text>
+      <line x1="142" y1="8" x2="142" y2="26" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+
+      <!-- Mobile Flutter -->
+      <g transform="translate(156, 9)" shape-rendering="crispEdges" fill="#38BDF8">
+        <rect x="2" y="0" width="8" height="14"/><rect x="4" y="2" width="4" height="8" fill="${pillBg}"/><rect x="5" y="11" width="2" height="2" fill="#E0F2FE"/>
+      </g>
+      <text x="176" y="21" class="barTxt">Mobile Flutter</text>
+      <line x1="278" y1="8" x2="278" y2="26" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+
+      <!-- IoT · Raspberry Pi (with blinking activity LED!) -->
+      <g transform="translate(292, 9)" shape-rendering="crispEdges" fill="#38BDF8">
+        <rect x="2" y="2" width="10" height="10"/><rect x="4" y="4" width="6" height="6" fill="${pillBg}"/>
+        <rect class="piled" x="6" y="6" width="2" height="2" fill="#34D399"/>
+        <rect x="4" y="0" width="2" height="2"/><rect x="8" y="0" width="2" height="2"/>
+        <rect x="4" y="12" width="2" height="2"/><rect x="8" y="12" width="2" height="2"/>
+        <rect x="0" y="4" width="2" height="2"/><rect x="0" y="8" width="2" height="2"/>
+        <rect x="12" y="4" width="2" height="2"/><rect x="12" y="8" width="2" height="2"/>
+      </g>
+      <text x="314" y="21" class="barTxt">IoT · Raspberry Pi</text>
+      <line x1="440" y1="8" x2="440" y2="26" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+
+      <!-- Web Security -->
+      <g transform="translate(456, 9)" shape-rendering="crispEdges" fill="#38BDF8">
+        <rect x="2" y="1" width="8" height="2"/><rect x="1" y="3" width="10" height="6"/><rect x="2" y="9" width="8" height="2"/><rect x="4" y="11" width="4" height="2"/>
+        <rect x="5" y="5" width="2" height="4" fill="${pillBg}"/>
+      </g>
+      <text x="476" y="21" class="barTxt">Web Security</text>
     </g>
-    <text x="36" y="21" class="barTxt">Web &amp; Backend</text>
-    <line x1="142" y1="8" x2="142" y2="26" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
 
-    <!-- Mobile Flutter -->
-    <g transform="translate(156, 9)" shape-rendering="crispEdges" fill="#38BDF8">
-      <rect x="2" y="0" width="8" height="14"/><rect x="4" y="2" width="4" height="8" fill="${pillBg}"/><rect x="5" y="11" width="2" height="2" fill="#E0F2FE"/>
-    </g>
-    <text x="176" y="21" class="barTxt">Mobile Flutter</text>
-    <line x1="278" y1="8" x2="278" y2="26" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
-
-    <!-- IoT · Raspberry Pi (with blinking activity LED!) -->
-    <g transform="translate(292, 9)" shape-rendering="crispEdges" fill="#38BDF8">
-      <rect x="2" y="2" width="10" height="10"/><rect x="4" y="4" width="6" height="6" fill="${pillBg}"/>
-      <rect class="piled" x="6" y="6" width="2" height="2" fill="#34D399"/>
-      <rect x="4" y="0" width="2" height="2"/><rect x="8" y="0" width="2" height="2"/>
-      <rect x="4" y="12" width="2" height="2"/><rect x="8" y="12" width="2" height="2"/>
-      <rect x="0" y="4" width="2" height="2"/><rect x="0" y="8" width="2" height="2"/>
-      <rect x="12" y="4" width="2" height="2"/><rect x="12" y="8" width="2" height="2"/>
-    </g>
-    <text x="314" y="21" class="barTxt">IoT · Raspberry Pi</text>
-    <line x1="440" y1="8" x2="440" y2="26" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
-
-    <!-- Web Security -->
-    <g transform="translate(456, 9)" shape-rendering="crispEdges" fill="#38BDF8">
-      <rect x="2" y="1" width="8" height="2"/><rect x="1" y="3" width="10" height="6"/><rect x="2" y="9" width="8" height="2"/><rect x="4" y="11" width="4" height="2"/>
-      <rect x="5" y="5" width="2" height="4" fill="${pillBg}"/>
-    </g>
-    <text x="476" y="21" class="barTxt">Web Security</text>
+    <!-- 5 Compact Language Pills Inside Banner -->
+    ${techPills
+      .map((lang, idx) => {
+        const px = pillsStartX + idx * (pillW + pillGap)
+        return `<g transform="translate(${px.toFixed(1)}, 182)">
+      <rect x="0" y="0" width="${pillW}" height="24" rx="6" fill="${pillBg}" fill-opacity="0.9" stroke="#60A5FA" stroke-opacity="0.62" stroke-width="1.1"/>
+      <text x="${pillW / 2}" y="15.5" text-anchor="middle" class="chipTxt">${esc(lang)}</text>
+    </g>`
+      })
+      .join('\n    ')}
   </g>
 
-  <!-- 5 Compact Language Pills Inside Banner -->
-  ${techPills
-    .map((lang, idx) => {
-      const px = pillsStartX + idx * (pillW + pillGap)
-      return `<g transform="translate(${px.toFixed(1)}, 182)">
-    <rect x="0" y="0" width="${pillW}" height="24" rx="6" fill="${pillBg}" fill-opacity="0.9" stroke="#60A5FA" stroke-opacity="0.62" stroke-width="1.1"/>
-    <text x="${pillW / 2}" y="15.5" text-anchor="middle" class="chipTxt">${esc(lang)}</text>
-  </g>`
-    })
-    .join('\n  ')}
+  <!-- CENTER IDENTITY CONTENT: MOBILE (<= 520px, large high-legibility typography) -->
+  <g class="mobile-ui">
+    <text x="${w / 2}" y="54" text-anchor="middle" class="mCmd">&gt; hello_world();<tspan class="cur">_</tspan></text>
+    <text x="${w / 2}" y="110" text-anchor="middle" class="mNameW">RAZIEF AFKAR <tspan class="mNameB nglow" filter="url(#blueGlow-${theme})">RUSLI</tspan></text>
+    <text x="${w / 2}" y="146" text-anchor="middle" class="mSub">FULL-STACK · MOBILE · IOT</text>
+
+    <g transform="translate(66, 170)">
+      <rect x="0" y="0" width="222" height="40" rx="10" fill="${pillBg}" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1.6"/>
+      <text x="111" y="26" text-anchor="middle" class="mChip">Web &amp; Flutter</text>
+
+      <rect x="240" y="0" width="240" height="40" rx="10" fill="${pillBg}" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1.6"/>
+      <circle cx="262" cy="20" r="4.5" fill="#34D399" class="piled"/>
+      <text x="368" y="26" text-anchor="middle" class="mChip">Raspberry Pi IoT</text>
+
+      <rect x="498" y="0" width="210" height="40" rx="10" fill="${pillBg}" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1.6"/>
+      <text x="603" y="26" text-anchor="middle" class="mChip">Web Security</text>
+    </g>
+  </g>
 </svg>`
 
   writeFileSync(resolve(OUT, `header-${theme}.svg`), svg, 'utf8')

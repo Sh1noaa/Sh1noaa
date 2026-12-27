@@ -5,28 +5,34 @@
     .lbl { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #C9D1D9; }
     .lblAccent { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #38BDF8; }
     .sub { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 12px; font-weight: 400; fill: #8B949E; }
+    @media (max-width: 520px) {
+      .big { font-size: 46px; }
+      .ringNum { font-size: 40px; }
+      .lbl, .lblAccent { font-size: 19px; }
+      .sub { font-size: 16px; }
+    }
   </style>
 
-  <rect x="1" y="1" width="778" height="188" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="1" y="1" width="778" height="188" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.4"/>
 
   <!-- Column Dividers -->
-  <line x1="260" y1="30" x2="260" y2="160" stroke="#21262D" stroke-width="1.2"/>
-  <line x1="520" y1="30" x2="520" y2="160" stroke="#21262D" stroke-width="1.2"/>
+  <line x1="260" y1="24" x2="260" y2="166" stroke="#21262D" stroke-width="1.4"/>
+  <line x1="520" y1="24" x2="520" y2="166" stroke="#21262D" stroke-width="1.4"/>
 
   <!-- Col 1: Total Contributions -->
-  <text x="130" y="84" text-anchor="middle" class="big">78</text>
-  <text x="130" y="118" text-anchor="middle" class="lbl">Total Contributions</text>
-  <text x="130" y="144" text-anchor="middle" class="sub">Jul 27, 2024 - Present</text>
+  <text x="130" y="84" text-anchor="middle" class="big">77</text>
+  <text x="130" y="122" text-anchor="middle" class="lbl">Total Contributions</text>
+  <text x="130" y="150" text-anchor="middle" class="sub">Jul 27, 2024 - Present</text>
 
   <!-- Col 2: Current Streak Ring -->
-  <circle cx="390" cy="70" r="38" fill="none" stroke="#21262D" stroke-width="4.5"/>
-  <circle cx="390" cy="70" r="38" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-dasharray="198 42" stroke-linecap="round" transform="rotate(-70 390 70)"/>
+  <circle cx="390" cy="68" r="40" fill="none" stroke="#21262D" stroke-width="5"/>
+  <circle cx="390" cy="68" r="40" fill="none" stroke="#38BDF8" stroke-width="5" stroke-dasharray="208 44" stroke-linecap="round" transform="rotate(-70 390 68)"/>
   <text x="390" y="81" text-anchor="middle" class="ringNum">1</text>
-  <text x="390" y="132" text-anchor="middle" class="lblAccent">Current Streak</text>
-  <text x="390" y="155" text-anchor="middle" class="sub">Dec 27</text>
+  <text x="390" y="134" text-anchor="middle" class="lblAccent">Current Streak</text>
+  <text x="390" y="160" text-anchor="middle" class="sub">Dec 27</text>
 
   <!-- Col 3: Longest Streak -->
   <text x="650" y="84" text-anchor="middle" class="big">4</text>
-  <text x="650" y="118" text-anchor="middle" class="lbl">Longest Streak</text>
-  <text x="650" y="144" text-anchor="middle" class="sub">Dec 1 - Dec 4</text>
+  <text x="650" y="122" text-anchor="middle" class="lbl">Longest Streak</text>
+  <text x="650" y="150" text-anchor="middle" class="sub">Dec 1 - Dec 4</text>
 </svg>
