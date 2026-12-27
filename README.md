@@ -22,59 +22,59 @@
 ### Tech Stack
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML5-161B22?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-161B22?style=for-the-badge&logo=css&logoColor=1572B6" alt="CSS3" />
-  <img src="https://img.shields.io/badge/JavaScript-161B22?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/TypeScript-161B22?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/PHP-161B22?style=for-the-badge&logo=php&logoColor=777BB4" alt="PHP" />
-  <img src="https://img.shields.io/badge/Dart-161B22?style=for-the-badge&logo=dart&logoColor=0175C2" alt="Dart" />
-  <img src="https://img.shields.io/badge/Python-161B22?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python" />
-  <img src="https://img.shields.io/badge/Rust-161B22?style=for-the-badge&logo=rust&logoColor=DEA584" alt="Rust" />
+  <img src="./assets/badges/html5.svg" alt="HTML5" />
+  <img src="./assets/badges/css3.svg" alt="CSS3" />
+  <img src="./assets/badges/javascript.svg" alt="JavaScript" />
+  <img src="./assets/badges/typescript.svg" alt="TypeScript" />
+  <img src="./assets/badges/php.svg" alt="PHP" />
+  <img src="./assets/badges/dart.svg" alt="Dart" />
+  <img src="./assets/badges/python.svg" alt="Python" />
+  <img src="./assets/badges/rust.svg" alt="Rust" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-161B22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-161B22?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Flutter-161B22?style=for-the-badge&logo=flutter&logoColor=54C5F8" alt="Flutter" />
-  <img src="https://img.shields.io/badge/Laravel-161B22?style=for-the-badge&logo=laravel&logoColor=FF2D20" alt="Laravel" />
-  <img src="https://img.shields.io/badge/Node.js-161B22?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express-161B22?style=for-the-badge&logo=express&logoColor=FFFFFF" alt="Express" />
-  <img src="https://img.shields.io/badge/Vite-161B22?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite" />
+  <img src="./assets/badges/react.svg" alt="React" />
+  <img src="./assets/badges/tailwindcss.svg" alt="Tailwind CSS" />
+  <img src="./assets/badges/flutter.svg" alt="Flutter" />
+  <img src="./assets/badges/laravel.svg" alt="Laravel" />
+  <img src="./assets/badges/nodejs.svg" alt="Node.js" />
+  <img src="./assets/badges/express.svg" alt="Express" />
+  <img src="./assets/badges/vite.svg" alt="Vite" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/MySQL-161B22?style=for-the-badge&logo=mysql&logoColor=4479A1" alt="MySQL" />
-  <img src="https://img.shields.io/badge/Supabase-161B22?style=for-the-badge&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
-  <img src="https://img.shields.io/badge/SQLite-161B22?style=for-the-badge&logo=sqlite&logoColor=38BDF8" alt="SQLite" />
-  <img src="https://img.shields.io/badge/Git-161B22?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
-  <img src="https://img.shields.io/badge/Linux-161B22?style=for-the-badge&logo=linux&logoColor=FCC624" alt="Linux" />
-  <img src="https://img.shields.io/badge/Cloudflare-161B22?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Cloudflare" />
-  <img src="https://img.shields.io/badge/Vercel-161B22?style=for-the-badge&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
-  <img src="https://img.shields.io/badge/Figma-161B22?style=for-the-badge&logo=figma&logoColor=F24E1E" alt="Figma" />
-  <img src="https://img.shields.io/badge/Postman-161B22?style=for-the-badge&logo=postman&logoColor=FF6C37" alt="Postman" />
+  <img src="./assets/badges/mysql.svg" alt="MySQL" />
+  <img src="./assets/badges/supabase.svg" alt="Supabase" />
+  <img src="./assets/badges/sqlite.svg" alt="SQLite" />
+  <img src="./assets/badges/git.svg" alt="Git" />
+  <img src="./assets/badges/linux.svg" alt="Linux" />
+  <img src="./assets/badges/cloudflare.svg" alt="Cloudflare" />
+  <img src="./assets/badges/vercel.svg" alt="Vercel" />
+  <img src="./assets/badges/figma.svg" alt="Figma" />
+  <img src="./assets/badges/postman.svg" alt="Postman" />
 </p>
 
-### IoT & Hardware Tinkering
+### IoT &amp; Hardware Tinkering
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Raspberry_Pi-161B22?style=for-the-badge&logo=raspberrypi&logoColor=E11D48" alt="Raspberry Pi" />
-  <img src="https://img.shields.io/badge/Raspberry_Pi_OS-161B22?style=for-the-badge&logo=debian&logoColor=FB7185" alt="Raspberry Pi OS" />
-  <img src="https://img.shields.io/badge/Python_IoT-161B22?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python IoT" />
-  <img src="https://img.shields.io/badge/Bash_%26_SSH-161B22?style=for-the-badge&logo=gnubash&logoColor=4EAA25" alt="Bash and SSH" />
-  <img src="https://img.shields.io/badge/Self--Hosted_Services-161B22?style=for-the-badge&logo=nginx&logoColor=009639" alt="Self-Hosted Services" />
+  <img src="./assets/badges/raspberry-pi.svg" alt="Raspberry Pi" />
+  <img src="./assets/badges/raspberry-pi-os.svg" alt="Raspberry Pi OS" />
+  <img src="./assets/badges/python-iot.svg" alt="Python IoT" />
+  <img src="./assets/badges/bash-ssh.svg" alt="Bash and SSH" />
+  <img src="./assets/badges/self-hosted.svg" alt="Self-Hosted Services" />
 </p>
 
 ### Currently Building
 
 Full-stack web applications, cross-platform Flutter apps, and Raspberry Pi IoT experiments focused on clean architecture, reliability, and practical security.
 
-### Cybersecurity & Web Hardening
+### Cybersecurity &amp; Web Hardening
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Strict_CSP_%26_SRI-161B22?style=for-the-badge&logo=letsencrypt&logoColor=38BDF8" alt="Strict CSP and SRI" />
-  <img src="https://img.shields.io/badge/Cloudflare_WAF-161B22?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Cloudflare WAF" />
-  <img src="https://img.shields.io/badge/OWASP_Top_10-161B22?style=for-the-badge&logo=owasp&logoColor=FFFFFF" alt="OWASP Top 10" />
-  <img src="https://img.shields.io/badge/Linux_Security-161B22?style=for-the-badge&logo=kalilinux&logoColor=38BDF8" alt="Linux Security" />
+  <img src="./assets/badges/csp-sri.svg" alt="Strict CSP and SRI" />
+  <img src="./assets/badges/cloudflare-waf.svg" alt="Cloudflare WAF" />
+  <img src="./assets/badges/owasp.svg" alt="OWASP Top 10" />
+  <img src="./assets/badges/linux-security.svg" alt="Linux Security" />
 </p>
 
 ---
