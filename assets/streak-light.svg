@@ -20,16 +20,16 @@
   <line x1="520" y1="24" x2="520" y2="166" stroke="#E5E7EB" stroke-width="1.4"/>
 
   <!-- Col 1: Total Contributions -->
-  <text x="130" y="84" text-anchor="middle" class="big">97</text>
+  <text x="130" y="84" text-anchor="middle" class="big">120</text>
   <text x="130" y="122" text-anchor="middle" class="lbl">Total Contributions</text>
   <text x="130" y="150" text-anchor="middle" class="sub">Jul 27, 2024 - Present</text>
 
   <!-- Col 2: Current Streak Ring -->
   <circle cx="390" cy="68" r="40" fill="none" stroke="#E5E7EB" stroke-width="5"/>
   <circle cx="390" cy="68" r="40" fill="none" stroke="#0284C7" stroke-width="5" stroke-dasharray="208 44" stroke-linecap="round" transform="rotate(-70 390 68)"/>
-  <text x="390" y="81" text-anchor="middle" class="ringNum">2</text>
+  <text x="390" y="81" text-anchor="middle" class="ringNum">3</text>
   <text x="390" y="134" text-anchor="middle" class="lblAccent">Current Streak</text>
-  <text x="390" y="160" text-anchor="middle" class="sub">Dec 27 - Dec 28</text>
+  <text x="390" y="160" text-anchor="middle" class="sub">Dec 27 - Dec 29</text>
 
   <!-- Col 3: Longest Streak -->
   <text x="650" y="84" text-anchor="middle" class="big">4</text>
