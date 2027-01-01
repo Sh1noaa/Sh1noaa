@@ -6,13 +6,13 @@
 
 <p align="center">
   <picture>
-    <img src="./assets/bento-cards.svg" alt="About Sh1noaa: Building things that matter, always learning, craft matters" width="100%" />
+    <img src="./assets/bento-cards-v2.svg" alt="About Sh1noaa: Building things that matter, always learning, craft matters" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <img src="./assets/stack.svg" alt="Tech Stack: HTML5, CSS3, JavaScript, TypeScript, PHP, Dart, Python, Rust, React, Tailwind CSS, Flutter, Laravel, Node.js, Express, Vite, MySQL, Supabase, SQLite, Git, GitHub, VS Code, Figma, Postman, Cloudflare, Vercel, Linux, Bash, Nginx, Raspberry Pi" width="100%" />
+    <img src="./assets/stack-v2.svg" alt="Tech Stack: HTML5, CSS3, JavaScript, TypeScript, PHP, Dart, Python, Rust, React, Tailwind CSS, Flutter, Laravel, Node.js, Express, Vite, PostgreSQL, MySQL, SQLite, NoSQL, Firebase, Supabase, Redis, Docker, Kubernetes, Nginx, Apache, Cloudflare, Vercel, Linux, Ubuntu, Arch Linux, Debian, Bash, VirtualBox, Raspberry Pi, Git, GitHub, GitLab, VS Code, Figma, Postman, Notion, Trello, Jira" width="100%" />
   </picture>
 </p>
 
