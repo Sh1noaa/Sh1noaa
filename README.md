@@ -17,6 +17,12 @@
 </p>
 
 <p align="center">
+  <picture>
+    <img src="./assets/connect-header.svg" alt="Open for collaborations: Web, mobile, and Raspberry Pi IoT projects. Reach out through any platform below." width="100%" />
+  </picture>
+</p>
+
+<p align="center">
   <a href="https://www.raziefafkar.my.id"><img src="./assets/buttons/portfolio.svg" alt="Portfolio" width="126" height="44" /></a>
   <a href="https://id.jobstreet.com/id/profiles/m00h9ppnlf"><img src="./assets/buttons/jobstreet.svg" alt="JobStreet" width="134" height="44" /></a>
   <a href="https://instagram.com/rzifafkarr"><img src="./assets/buttons/instagram.svg" alt="Instagram" width="138" height="44" /></a>
