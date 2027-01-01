@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="164" height="30" viewBox="0 0 164 30" role="img" aria-label="RASPBERRY PI OS">
-  <rect width="164" height="30" rx="4" fill="#A81D33"/>
-  <g transform="translate(11, 7.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7a5 5 0 1 1-4.3 7.5"/></g>
-  <text x="96.0" y="19" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#FFFFFF">RASPBERRY PI OS</text>
-</svg>

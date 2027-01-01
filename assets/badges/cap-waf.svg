@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="156" height="30" viewBox="0 0 156 30" role="img" aria-label="CLOUDFLARE WAF">
-  <rect width="156" height="30" rx="4" fill="#D97706"/>
-  <g transform="translate(11, 7.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.3A6 6 0 1 0 6 16h12a4 4 0 0 0 0-8z"/></g>
-  <text x="92.0" y="19" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#FFFFFF">CLOUDFLARE WAF</text>
-</svg>

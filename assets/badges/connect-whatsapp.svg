@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="111" height="30" viewBox="0 0 111 30" role="img" aria-label="WHATSAPP">
-  <rect width="111" height="30" rx="4" fill="#16A34A"/>
-  <g transform="translate(11, 7.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.6-4.7A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.5c.3 1.5 1.8 3.2 3.5 3.8l1.2-.8 1.5.7-.3 1.3c-2.6.5-6.6-2.8-6.9-5.8l1.2-.5.8 1.3z"/></g>
-  <text x="69.5" y="19" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#FFFFFF">WHATSAPP</text>
-</svg>

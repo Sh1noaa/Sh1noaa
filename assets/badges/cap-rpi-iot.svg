@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="172" height="30" viewBox="0 0 172 30" role="img" aria-label="RASPBERRY PI IOT">
-  <rect width="172" height="30" rx="4" fill="#C51A4A"/>
-  <g transform="translate(11, 7.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></g>
-  <text x="100.0" y="19" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#FFFFFF">RASPBERRY PI IOT</text>
-</svg>
