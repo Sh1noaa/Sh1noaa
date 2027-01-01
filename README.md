@@ -6,7 +6,7 @@
 
 <p align="center">
   <picture>
-    <img src="./assets/bento-about.svg" alt="About Sh1noaa: Building things that matter, always learning, craft matters" width="100%" />
+    <img src="./assets/bento-cards.svg" alt="About Sh1noaa: Building things that matter, always learning, craft matters" width="100%" />
   </picture>
 </p>
 
