@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="40" viewBox="0 0 158 40" role="img" aria-label="CONTRIBS: 135">
+  <!-- Hard white manga offset drop shadow -->
+  <polygon points="11,3 158,3 158,32 150,40 3,40 3,11" fill="#ffffff" opacity="0.22"/>
+  <!-- Obsidian ink manga body -->
+  <polygon points="8,0 155,0 155,29 147,37 0,37 0,8" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="miter"/>
+  <!-- Inverted pure-white slanted value compartment -->
+  <polygon points="113,1 154,1 154,29 147,36 105,36" fill="#ffffff"/>
+  <!-- Crisp icon -->
+  <g transform="translate(11, 10.5)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="8.5,1 2,9.5 7.5,9.5 6.5,15.5 13,7 7.5,7" fill="#ffffff" stroke="none"/>
+  </g>
+  <!-- Uppercase tracked label -->
+  <text x="32" y="23.5" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="800" letter-spacing="1.2" fill="#e4e4e7">CONTRIBS</text>
+  <!-- High-contrast bold value -->
+  <text x="132" y="24" text-anchor="middle" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#09090b">135</text>
+</svg>

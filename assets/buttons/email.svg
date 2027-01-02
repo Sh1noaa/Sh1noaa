@@ -1,7 +1,44 @@
-<svg role="img" aria-label="Email" width="112" height="44" viewBox="0 0 112 44" xmlns="http://www.w3.org/2000/svg"><path x="0" y="0" width="112" height="44" fill="#2b0a0a" d="M22,0 h68 a22,22 0 0 1 22,22 v0 a22,22 0 0 1 -22,22 h-68 a22,22 0 0 1 -22,-22 v0 a22,22 0 0 1 22,-22"/><clipPath id="satori_cp-id-0"><rect x="0" y="0" width="112" height="44"/></clipPath><mask id="satori_om-id-0" maskUnits="userSpaceOnUse" x="0" y="0" width="112" height="44"><rect x="0" y="0" width="112" height="44" fill="#fff"/></mask><image x="0" y="0" width="112" height="44" href="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%2244%22 viewBox=%220 0 112 44%22%3E%3Cdefs%3E%3ClinearGradient id=%22smb-grad-Email%22 gradientUnits=%22objectBoundingBox%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%2210%25%22 stop-color=%22%23111111%22/%3E%3Cstop offset=%2250%25%22 stop-color=%22%23eeeeee%22/%3E%3Cstop offset=%2260%25%22 stop-color=%22%23EA4335%22/%3E%3Cstop offset=%2280%25%22 stop-color=%22%23111111%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23555555%22/%3E%3CanimateTransform attributeName=%22gradientTransform%22 type=%22rotate%22 from=%220 0.5 0.5%22 to=%22360 0.5 0.5%22 dur=%228s%22 repeatCount=%22indefinite%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%221.25%22 y=%221.25%22 width=%22109.5%22 height=%2241.5%22 rx=%2220.75%22 ry=%2220.75%22 fill=%22none%22 stroke=%22url(%23smb-grad-Email)%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Crect x=%220.25%22 y=%220.25%22 width=%22111.5%22 height=%2243.5%22 rx=%2221.75%22 ry=%2221.75%22 fill=%22none%22 stroke=%22%23AAAAAA%22 stroke-width=%220.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E" preserveAspectRatio="xMidYMid meet" clip-path="url(#satori_cp-id-0)" mask="url(#satori_om-id-0)"/><clipPath id="satori_cp-id-1-0"><rect x="27" y="13" width="18" height="18"/></clipPath><mask id="satori_om-id-1-0" maskUnits="userSpaceOnUse" x="27" y="13" width="18" height="18"><rect x="27" y="13" width="18" height="18" fill="#fff"/></mask><image x="27" y="13" width="18" height="18" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI0VBNDMzNSI+PHBhdGggZD0iTTI0IDUuNDU3djEzLjkwOWMwIC45MDQtLjczMiAxLjYzNi0xLjYzNiAxLjYzNmgtMy44MTlWMTEuNzNMMTIgMTYuNjRsLTYuNTQ1LTQuOTF2OS4yNzNIMS42MzZBMS42MzYgMS42MzYgMCAwIDEgMCAxOS4zNjZWNS40NTdjMC0yLjAyMyAyLjMwOS0zLjE3OCAzLjkyNy0xLjk2NEw1LjQ1NSA0LjY0IDEyIDkuNTQ4bDYuNTQ1LTQuOTEgMS41MjgtMS4xNDVDMjEuNjkgMi4yOCAyNCAzLjQzNCAyNCA1LjQ1N3oiLz48L3N2Zz4=" preserveAspectRatio="none" clip-path="url(#satori_cp-id-1-0)" mask="url(#satori_om-id-1-0)"/><g><path fill="#f5f5f5" d="M59 27L52.7 27L52.7 17.5L59 17.5L59 19.1L54.6 19.1L54.6 21.4L58.7 21.4L58.7 23L54.6 23L54.6 25.4L59 25.4L59 27ZM62.2 27L60.3 27L60.3 19.9L62.1 19.9L62.2 21.7L62.1 21.7Q62.2 21 62.5 20.6Q62.9 20.2 63.3 20Q63.7 19.8 64.2 19.8L64.2 19.8Q65 19.8 65.4 20.3Q65.9 20.8 66.1 21.8L66.1 21.8L65.9 21.8Q66.1 21.1 66.4 20.7Q66.8 20.2 67.3 20Q67.8 19.8 68.3 19.8L68.3 19.8Q69 19.8 69.5 20.1Q70 20.4 70.3 20.9Q70.6 21.4 70.6 22.2L70.6 22.2L70.6 27L68.7 27L68.7 22.6Q68.7 22 68.3 21.7Q68 21.4 67.5 21.4L67.5 21.4Q67.2 21.4 66.9 21.5Q66.7 21.7 66.5 22Q66.4 22.3 66.4 22.6L66.4 22.6L66.4 27L64.5 27L64.5 22.5Q64.5 22 64.2 21.7Q63.9 21.4 63.4 21.4L63.4 21.4Q63.1 21.4 62.8 21.5Q62.6 21.7 62.4 22Q62.2 22.3 62.2 22.7L62.2 22.7L62.2 27ZM74 27.1L74 27.1Q73.3 27.1 72.8 26.9Q72.2 26.7 71.9 26.2Q71.6 25.7 71.6 25L71.6 25Q71.6 24.4 71.8 24Q72.1 23.6 72.4 23.4Q72.8 23.1 73.3 23Q73.8 22.9 74.3 22.8L74.3 22.8Q74.9 22.8 75.3 22.7Q75.7 22.7 75.8 22.5Q76 22.4 76 22.2L76 22.2L76 22.2Q76 21.9 75.9 21.7Q75.8 21.4 75.5 21.3Q75.3 21.2 74.9 21.2L74.9 21.2Q74.5 21.2 74.3 21.3Q74 21.4 73.8 21.6Q73.7 21.8 73.6 22L73.6 22L71.8 21.8Q72 21.1 72.4 20.7Q72.9 20.3 73.5 20Q74.1 19.8 74.9 19.8L74.9 19.8Q75.5 19.8 76 20Q76.6 20.1 77 20.4Q77.4 20.7 77.7 21.1Q77.9 21.6 77.9 22.2L77.9 22.2L77.9 27L76.1 27L76.1 26L76.1 26Q75.9 26.3 75.6 26.6Q75.3 26.8 74.9 27Q74.5 27.1 74 27.1ZM74.5 25.8L74.5 25.8Q75 25.8 75.3 25.6Q75.7 25.4 75.8 25.1Q76 24.8 76 24.5L76 24.5L76 23.7Q75.9 23.8 75.8 23.8Q75.6 23.9 75.4 23.9Q75.2 23.9 75 24Q74.8 24 74.6 24L74.6 24Q74.3 24.1 74 24.2Q73.7 24.3 73.6 24.5Q73.4 24.7 73.4 25L73.4 25Q73.4 25.2 73.6 25.4Q73.7 25.6 74 25.7Q74.2 25.8 74.5 25.8ZM81.3 27L79.3 27L79.3 19.9L81.3 19.9L81.3 27ZM80.3 19L80.3 19Q79.9 19 79.6 18.7Q79.3 18.4 79.3 18L79.3 18Q79.3 17.6 79.6 17.3Q79.9 17 80.3 17L80.3 17Q80.7 17 81 17.3Q81.3 17.6 81.3 18L81.3 18Q81.3 18.4 81 18.7Q80.7 19 80.3 19ZM82.7 17.5L84.6 17.5L84.6 27L82.7 27L82.7 17.5Z "/></g><style>
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="58" viewBox="0 0 164 58" role="img" aria-label="EMAIL | DIRECT MAIL">
+  <defs>
+    <pattern id="ht-email" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="#09090b" opacity="0.28"/>
+    </pattern>
+  </defs>
 
-    svg { user-select: none; -webkit-user-select: none; }
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; }
-    }
-  </style></svg>
+  <!-- Hard offset manga panel shadow block (white + halftone texture so it pops!) -->
+  <polygon points="13,4 164,4 164,49 155,58 4,58 4,13" fill="#ffffff" opacity="0.86"/>
+  <polygon points="13,4 164,4 164,49 155,58 4,58 4,13" fill="url(#ht-email)"/>
+
+  <!-- Main Black Clover Grimoire obsidian panel -->
+  <polygon points="9,0 160,0 160,45 151,54 0,54 0,9" fill="#09090b" stroke="#ffffff" stroke-width="2" stroke-linejoin="miter"/>
+
+  <!-- Subtle inner manga panel framing line -->
+  <polygon points="10.5,4 156,4 156,43.5 149.5,50 4,50 4,10.5" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.22"/>
+
+  <!-- Dramatic slanted pure-white left icon compartment -->
+  <polygon points="9,1 46,1 37,53 1,53 1,9" fill="#ffffff"/>
+  <!-- Manga double speed-slash accent beside divider -->
+  <line x1="49.5" y1="5" x2="41.5" y2="49" stroke="#ffffff" stroke-width="1.3" opacity="0.35"/>
+
+  <!-- Custom crisp dark icon centered in white compartment -->
+  <g transform="translate(10, 15)" fill="none" stroke="#09090b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2"/><polyline points="3,6 12,13 21,6"/>
+  </g>
+
+  <!-- Tiny 5-Leaf Black Clover watermark tucked cleanly in top-right corner -->
+  <g transform="translate(148.5, 12) scale(0.20)" fill="#ffffff" opacity="0.24">
+    
+  <g transform="rotate(0)"><path d="M0,-3 C-7,-10 -8,-23 0,-25 C8,-23 7,-10 0,-3 Z"/></g>
+  <g transform="rotate(68)"><path d="M0,-3 C-7,-10 -8,-23 0,-25 C8,-23 7,-10 0,-3 Z"/></g>
+  <g transform="rotate(138)"><path d="M0,-3 C-7,-10 -8,-23 0,-25 C8,-23 7,-10 0,-3 Z"/></g>
+  <g transform="rotate(-138)"><path d="M0,-3 C-7,-10 -8,-23 0,-25 C8,-23 7,-10 0,-3 Z"/></g>
+  <g transform="rotate(-68)"><path d="M0,-3 C-7,-10 -8,-23 0,-25 C8,-23 7,-10 0,-3 Z"/></g>
+  <path d="M-2,6 L-4.5,27 L2.5,27 L1.5,6 Z"/>
+
+  </g>
+
+  <!-- Primary bold uppercase title -->
+  <text x="52" y="25.5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" font-weight="800" letter-spacing="1.05" fill="#ffffff">EMAIL</text>
+  <!-- Micro-label subtitle -->
+  <text x="52" y="41.5" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.1" font-weight="700" letter-spacing="0.35" fill="#a1a1aa">DIRECT MAIL</text>
+</svg>

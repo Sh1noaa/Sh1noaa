@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="40" viewBox="0 0 152 40" role="img" aria-label="REPOS: 23">
+  <!-- Hard white manga offset drop shadow -->
+  <polygon points="11,3 152,3 152,32 144,40 3,40 3,11" fill="#ffffff" opacity="0.22"/>
+  <!-- Obsidian ink manga body -->
+  <polygon points="8,0 149,0 149,29 141,37 0,37 0,8" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="miter"/>
+  <!-- Inverted pure-white slanted value compartment -->
+  <polygon points="113,1 148,1 148,29 141,36 105,36" fill="#ffffff"/>
+  <!-- Crisp icon -->
+  <g transform="translate(11, 10.5)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 3h10a2 2 0 0 1 2 2v11l-3-2H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><line x1="4.5" y1="7" x2="10.5" y2="7"/><line x1="4.5" y1="10" x2="8.5" y2="10"/>
+  </g>
+  <!-- Uppercase tracked label -->
+  <text x="32" y="23.5" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="800" letter-spacing="1.2" fill="#e4e4e7">REPOS</text>
+  <!-- High-contrast bold value -->
+  <text x="129" y="24" text-anchor="middle" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#09090b">23</text>
+</svg>

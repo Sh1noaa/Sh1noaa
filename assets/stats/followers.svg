@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="40" viewBox="0 0 158 40" role="img" aria-label="FOLLOWERS: 4">
+  <!-- Hard white manga offset drop shadow -->
+  <polygon points="11,3 158,3 158,32 150,40 3,40 3,11" fill="#ffffff" opacity="0.22"/>
+  <!-- Obsidian ink manga body -->
+  <polygon points="8,0 155,0 155,29 147,37 0,37 0,8" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="miter"/>
+  <!-- Inverted pure-white slanted value compartment -->
+  <polygon points="119,1 154,1 154,29 147,36 111,36" fill="#ffffff"/>
+  <!-- Crisp icon -->
+  <g transform="translate(11, 10.5)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6.2" cy="5.5" r="2.7"/><path d="M1.2 14c.4-2.6 2.4-4 5-4s4.6 1.4 5 4"/><circle cx="11.8" cy="6.2" r="2"/><path d="M11.6 10.3c1.6.3 2.8 1.4 3.2 3.4"/>
+  </g>
+  <!-- Uppercase tracked label -->
+  <text x="32" y="23.5" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="800" letter-spacing="1.2" fill="#e4e4e7">FOLLOWERS</text>
+  <!-- High-contrast bold value -->
+  <text x="135" y="24" text-anchor="middle" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#09090b">4</text>
+</svg>
