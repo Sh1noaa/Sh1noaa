@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="158" height="40" viewBox="0 0 158 40" role="img" aria-label="CONTRIBS: 135">
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="40" viewBox="0 0 158 40" role="img" aria-label="CONTRIBS: 338">
   <!-- Hard white manga offset drop shadow -->
   <polygon points="11,3 158,3 158,32 150,40 3,40 3,11" fill="#ffffff" opacity="0.22"/>
   <!-- Obsidian ink manga body -->
@@ -12,5 +12,5 @@
   <!-- Uppercase tracked label -->
   <text x="32" y="23.5" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="800" letter-spacing="1.2" fill="#e4e4e7">CONTRIBS</text>
   <!-- High-contrast bold value -->
-  <text x="132" y="24" text-anchor="middle" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#09090b">135</text>
+  <text x="132" y="24" text-anchor="middle" font-family="'Cascadia Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#09090b">338</text>
 </svg>
